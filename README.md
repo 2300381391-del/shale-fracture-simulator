@@ -17,7 +17,7 @@ The project includes:
 ### Windows
 
 ```powershell
-git clone https://github.com/your-org/shale-fracture-simulator.git
+git clone https://github.com/2300381391-del/shale-fracture-simulator.git
 cd shale-fracture-simulator
 powershell -ExecutionPolicy Bypass -File scripts\setup.ps1
 powershell -ExecutionPolicy Bypass -File scripts\start.ps1
@@ -28,7 +28,7 @@ Open `http://127.0.0.1:5174`.
 ### macOS/Linux
 
 ```bash
-git clone https://github.com/your-org/shale-fracture-simulator.git
+git clone https://github.com/2300381391-del/shale-fracture-simulator.git
 cd shale-fracture-simulator
 chmod +x scripts/*.sh
 ./scripts/setup.sh

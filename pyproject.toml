@@ -31,8 +31,8 @@ dependencies = [
 ]
 
 [project.urls]
-Homepage = "https://github.com/your-org/shale-fracture-simulator"
-Issues = "https://github.com/your-org/shale-fracture-simulator/issues"
+Homepage = "https://github.com/2300381391-del/shale-fracture-simulator"
+Issues = "https://github.com/2300381391-del/shale-fracture-simulator/issues"
 
 [project.scripts]
 shale-fracture-sim = "simulator.run_simulation:main"
