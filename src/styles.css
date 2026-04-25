@@ -99,11 +99,12 @@ h1 {
 }
 
 .workspace {
+  align-items: start;
   display: grid;
   gap: 18px;
-  grid-template-columns: minmax(270px, 320px) minmax(520px, 1fr) minmax(300px, 360px);
+  grid-template-columns: minmax(260px, 300px) minmax(620px, 1fr) minmax(300px, 340px);
   margin: 0 auto;
-  max-width: 1740px;
+  max-width: 1680px;
 }
 
 .parameter-rail,
@@ -117,7 +118,7 @@ h1 {
 }
 
 .parameter-rail {
-  max-height: calc(100vh - 116px);
+  max-height: calc(100vh - 132px);
   overflow: auto;
   padding: 18px;
 }
@@ -217,7 +218,7 @@ input[type="range"] {
 
 .microscope-panel {
   display: grid;
-  grid-template-rows: auto minmax(380px, 1fr) auto;
+  grid-template-rows: auto auto auto;
   min-width: 0;
   padding: 18px;
 }
@@ -262,13 +263,20 @@ input[type="range"] {
   background: var(--blue);
 }
 
-canvas {
+.canvas-shell {
+  aspect-ratio: 1.88 / 1;
   background: #f7f6f1;
   border: 1px solid var(--line);
   border-radius: 8px;
+  min-height: 330px;
+  overflow: hidden;
+  width: 100%;
+}
+
+canvas {
+  background: #f7f6f1;
   display: block;
   height: 100%;
-  min-height: 380px;
   width: 100%;
 }
 
@@ -330,6 +338,8 @@ canvas {
 .analysis-rail {
   display: grid;
   gap: 14px;
+  max-height: calc(100vh - 132px);
+  overflow: auto;
 }
 
 .system-panel,
@@ -524,6 +534,8 @@ canvas {
   .analysis-rail {
     grid-column: 1 / -1;
     grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-height: none;
+    overflow: visible;
   }
 }
 
@@ -546,6 +558,17 @@ canvas {
 
   .parameter-rail {
     max-height: none;
+    order: 2;
+  }
+
+  .analysis-rail {
+    max-height: none;
+    order: 3;
+    overflow: visible;
+  }
+
+  .microscope-panel {
+    order: 1;
   }
 
   .panel-title-row,
@@ -558,7 +581,7 @@ canvas {
     flex: none;
   }
 
-  canvas {
-    min-height: 300px;
+  .canvas-shell {
+    min-height: 260px;
   }
 }

@@ -168,7 +168,9 @@ export default function App() {
               <span><i className="heat" />aperture</span>
             </div>
           </div>
-          <canvas ref={canvasRef} width="980" height="520" aria-label="两相流动显微模拟画布" />
+          <div className="canvas-shell">
+            <canvas ref={canvasRef} width="980" height="520" aria-label="两相流动显微模拟画布" />
+          </div>
           <div className="transport-strip">
             <IconButton label={running ? 'Pause' : 'Run'} onClick={() => setRunning((value) => !value)}>
               {running ? <PauseIcon /> : <PlayIcon />}
