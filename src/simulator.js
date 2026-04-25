@@ -117,6 +117,124 @@ export function commandForPython() {
   return 'python -m simulator.run_simulation --params config/default-params.json --out outputs/demo --steps 300';
 }
 
+export function engineeringReportCommand() {
+  return 'python -m simulator.engineering_report --data data/example-engineering-data.csv --params config/default-params.json --out outputs/engineering-report';
+}
+
+export async function parseEngineeringFile(file) {
+  const text = await file.text();
+  if (file.name.toLowerCase().endsWith('.json')) {
+    const parsed = JSON.parse(text);
+    const rows = Array.isArray(parsed) ? parsed : parsed.rows;
+    if (!Array.isArray(rows)) throw new Error('JSON must be an array or an object with a rows array.');
+    return normalizeEngineeringRows(rows);
+  }
+  return normalizeEngineeringRows(parseCsv(text));
+}
+
+export function buildEngineeringReport(rows, params) {
+  const usable = rows.filter((row) => Number.isFinite(row.contactAngleDeg) && Number.isFinite(row.velocityUmS));
+  const withPredictions = usable.map((row, index) => {
+    const predictedUmS = washburnVelocityUmS(params, row.contactAngleDeg);
+    return {
+      ...row,
+      index,
+      predictedUmS,
+      residualUmS: predictedUmS - row.velocityUmS,
+    };
+  });
+  const velocities = withPredictions.map((row) => row.velocityUmS);
+  const residuals = withPredictions.map((row) => row.residualUmS);
+  const rmse = Math.sqrt(mean(residuals.map((value) => value * value)));
+  const mae = mean(residuals.map((value) => Math.abs(value)));
+  const apertureRows = rows.filter((row) => Number.isFinite(row.apertureUm));
+  const pressureRows = rows.filter((row) => Number.isFinite(row.pressurePsi));
+  return {
+    rows: withPredictions,
+    rowCount: rows.length,
+    usableCount: usable.length,
+    rmse,
+    mae,
+    meanVelocity: mean(velocities),
+    minVelocity: Math.min(...velocities),
+    maxVelocity: Math.max(...velocities),
+    meanAperture: mean(apertureRows.map((row) => row.apertureUm)),
+    meanPressure: mean(pressureRows.map((row) => row.pressurePsi)),
+    recommendations: engineeringRecommendations(withPredictions, rows),
+  };
+}
+
+function engineeringRecommendations(rows, rawRows) {
+  const recs = [];
+  if (!rows.length) {
+    return ['No rows with contactAngleDeg and velocityUmS were found. Upload measured contact angle and velocity columns first.'];
+  }
+  const mae = mean(rows.map((row) => Math.abs(row.residualUmS)));
+  if (mae > 3) {
+    recs.push('Residuals are high; recalibrate effective interfacial tension or contact-angle bias with this dataset.');
+  } else {
+    recs.push('Residuals are within the current teaching-model range; this dataset is suitable for trend comparison.');
+  }
+  if (!rawRows.some((row) => Number.isFinite(row.apertureUm))) {
+    recs.push('Add apertureUm if this dataset is intended for engineering deformation or conductivity analysis.');
+  }
+  if (!rawRows.some((row) => Number.isFinite(row.pressurePsi))) {
+    recs.push('Add pressurePsi/backPressurePsi to support pressure-aperture calibration.');
+  }
+  return recs;
+}
+
+function parseCsv(text) {
+  const lines = text.split(/\r?\n/).filter((line) => line.trim());
+  if (lines.length < 2) return [];
+  const headers = splitCsvLine(lines[0]).map((header) => header.trim());
+  return lines.slice(1).map((line) => {
+    const values = splitCsvLine(line);
+    const row = {};
+    headers.forEach((header, index) => {
+      row[header] = values[index] ?? '';
+    });
+    return row;
+  });
+}
+
+function splitCsvLine(line) {
+  const values = [];
+  let current = '';
+  let quoted = false;
+  for (let i = 0; i < line.length; i += 1) {
+    const char = line[i];
+    if (char === '"') {
+      quoted = !quoted;
+    } else if (char === ',' && !quoted) {
+      values.push(current);
+      current = '';
+    } else {
+      current += char;
+    }
+  }
+  values.push(current);
+  return values;
+}
+
+function normalizeEngineeringRows(rows) {
+  return rows.map((row) => ({
+    sampleId: String(row.sampleId ?? row.sample_id ?? row.id ?? ''),
+    contactAngleDeg: numberFrom(row.contactAngleDeg ?? row.contact_angle_deg ?? row.theta_deg ?? row.theta),
+    velocityUmS: numberFrom(row.velocityUmS ?? row.velocity_um_s ?? row.velocity ?? row.front_velocity_um_s),
+    apertureUm: numberFrom(row.apertureUm ?? row.aperture_um ?? row.mean_aperture_um),
+    pressurePsi: numberFrom(row.pressurePsi ?? row.pressure_psi ?? row.backPressurePsi ?? row.back_pressure_psi),
+    flowRateUlMin: numberFrom(row.flowRateUlMin ?? row.flow_rate_ul_min ?? row.flowrate_ul_min),
+    note: String(row.note ?? ''),
+  }));
+}
+
+function numberFrom(value) {
+  if (value === null || value === undefined || value === '') return NaN;
+  const number = Number(String(value).replace(/[^\d.+-eE]/g, ''));
+  return Number.isFinite(number) ? number : NaN;
+}
+
 export function clamp(value, min, max) {
   return Math.min(max, Math.max(min, value));
 }

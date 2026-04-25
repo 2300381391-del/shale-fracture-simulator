@@ -1,0 +1,7 @@
+sampleId,contactAngleDeg,velocityUmS,apertureUm,pressurePsi,flowRateUlMin,note
+E-001,35.1,14.71,78,0,1.0,Primary paper SI segment 1
+E-002,42.7,13.89,82,0,1.0,Primary paper SI segment 2
+E-003,54.96,12.5,75,0,1.0,Primary paper SI segment 3
+E-004,52.6,7.81,88,0,1.0,Primary paper SI segment 4
+E-005,57.8,7.14,90,0,1.0,Primary paper SI segment 5
+E-006,69.61,3.47,84,0,1.0,Primary paper SI segment 6

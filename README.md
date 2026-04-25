@@ -14,6 +14,14 @@ The project includes:
 
 ## Quickstart
 
+中文使用说明书见：`docs/user-manual-zh.md`
+
+导出桌面 PDF 说明书：
+
+```bash
+python scripts/export_manual_pdf.py
+```
+
 ### Windows
 
 ```powershell
@@ -69,6 +77,12 @@ Search for new literature candidates:
 
 ```bash
 python -m simulator.literature --config config/literature-search-queries.json --library data/literature-calibration.json --out data/literature-candidates.json --report outputs/literature/literature-learning-report.md
+```
+
+Generate an engineering interpretation report from uploaded project data:
+
+```bash
+python -m simulator.engineering_report --data data/example-engineering-data.csv --params config/default-params.json --out outputs/engineering-report
 ```
 
 Run release checks:
@@ -131,6 +145,14 @@ The literature search script writes:
 
 - `data/literature-candidates.json`
 - `outputs/literature/literature-learning-report.md`
+
+The engineering report script writes:
+
+- `outputs/engineering-report/engineering-report.md`
+- `outputs/engineering-report/engineering-report.json`
+- `outputs/engineering-report/observed-vs-predicted.png`
+- `outputs/engineering-report/residual-bars.png`
+- `outputs/engineering-report/parameter-summary.png`
 
 ## Repository Layout
 

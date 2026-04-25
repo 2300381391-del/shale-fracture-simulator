@@ -2,9 +2,12 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   cloneDefaults,
   commandForPython,
+  engineeringReportCommand,
+  buildEngineeringReport,
   experimentModes,
   fractureProfile,
   paperFitPoints,
+  parseEngineeringFile,
   previewVelocity,
   setDeepValue,
   simulatePreview,
@@ -44,10 +47,13 @@ export default function App() {
   const [elapsed, setElapsed] = useState(0);
   const [history, setHistory] = useState([]);
   const [importNote, setImportNote] = useState('');
+  const [engineeringRows, setEngineeringRows] = useState([]);
+  const [engineeringNote, setEngineeringNote] = useState('');
   const canvasRef = useRef(null);
   const preview = useMemo(() => simulatePreview(params, elapsed, history), [elapsed, history, params]);
   const profile = useMemo(() => fractureProfile(params, 180), [params]);
   const fitPoints = useMemo(() => paperFitPoints(params), [params]);
+  const engineeringReport = useMemo(() => buildEngineeringReport(engineeringRows, params), [engineeringRows, params]);
 
   useEffect(() => {
     if (!running) return undefined;
@@ -95,6 +101,18 @@ export default function App() {
       setImportNote(`已导入 ${file.name}`);
     } catch (error) {
       setImportNote(`导入失败: ${error.message}`);
+    }
+  };
+
+  const importEngineeringData = async (event) => {
+    const file = event.target.files?.[0];
+    if (!file) return;
+    try {
+      const rows = await parseEngineeringFile(file);
+      setEngineeringRows(rows);
+      setEngineeringNote(`Loaded ${rows.length} engineering rows from ${file.name}`);
+    } catch (error) {
+      setEngineeringNote(`Engineering data import failed: ${error.message}`);
     }
   };
 
@@ -200,6 +218,7 @@ export default function App() {
         <aside className="analysis-rail">
           <SystemSchematic params={params} />
           <LiteraturePanel literature={literature} />
+          <EngineeringDataPanel report={engineeringReport} note={engineeringNote} onImport={importEngineeringData} />
           <ChartPanel title="速度 - 接触角校准" subtitle="Table 1 vs simplified preview">
             <CalibrationChart points={fitPoints} />
           </ChartPanel>
@@ -236,6 +255,81 @@ function LiteraturePanel({ literature }) {
         ))}
       </div>
     </section>
+  );
+}
+
+function EngineeringDataPanel({ report, note, onImport }) {
+  return (
+    <section className="engineering-panel">
+      <div className="panel-headline">
+        <div>
+          <h3>工程数据报告</h3>
+          <p>Upload CSV/JSON with contactAngleDeg and velocityUmS</p>
+        </div>
+        <label className="mini-file-action">
+          Upload
+          <input accept=".csv,application/json" type="file" onChange={onImport} />
+        </label>
+      </div>
+      <div className="report-kpis">
+        <Metric label="rows" value={report.rowCount || 0} unit="" />
+        <Metric label="RMSE" value={Number.isFinite(report.rmse) ? report.rmse.toFixed(2) : '--'} unit="um/s" />
+      </div>
+      {report.usableCount ? (
+        <>
+          <EngineeringScatter rows={report.rows} />
+          <ResidualBars rows={report.rows} />
+          <ul className="report-notes">
+            {report.recommendations.map((item) => <li key={item}>{item}</li>)}
+          </ul>
+        </>
+      ) : (
+        <div className="empty-chart">上传工程 CSV/JSON 后自动生成解释报告</div>
+      )}
+      <code className="inline-command">{engineeringReportCommand()}</code>
+      {note ? <p className="upload-note">{note}</p> : null}
+    </section>
+  );
+}
+
+function EngineeringScatter({ rows }) {
+  const width = 320;
+  const height = 150;
+  const values = rows.flatMap((row) => [row.velocityUmS, row.predictedUmS]).filter(Number.isFinite);
+  const max = Math.max(...values, 1);
+  const map = (value) => 28 + (value / max) * (width - 52);
+  const mapY = (value) => height - 24 - (value / max) * (height - 44);
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} className="chart-svg compact" role="img" aria-label="工程数据观测预测散点图">
+      <line x1="28" y1="12" x2="28" y2={height - 24} />
+      <line x1="28" y1={height - 24} x2={width - 16} y2={height - 24} />
+      <line x1="28" y1={height - 24} x2={width - 18} y2="14" className="fit-line muted-line" />
+      {rows.map((row) => (
+        <circle key={`${row.index}-${row.velocityUmS}`} cx={map(row.velocityUmS)} cy={mapY(row.predictedUmS)} r="4" />
+      ))}
+      <text x="32" y="20">predicted</text>
+      <text x={width - 80} y={height - 6}>observed</text>
+    </svg>
+  );
+}
+
+function ResidualBars({ rows }) {
+  const width = 320;
+  const height = 126;
+  const maxAbs = Math.max(...rows.map((row) => Math.abs(row.residualUmS)), 1);
+  const base = height / 2;
+  const step = (width - 46) / rows.length;
+  return (
+    <svg viewBox={`0 0 ${width} ${height}`} className="chart-svg residual" role="img" aria-label="工程数据残差柱状图">
+      <line x1="28" y1={base} x2={width - 14} y2={base} />
+      {rows.map((row, index) => {
+        const h = (Math.abs(row.residualUmS) / maxAbs) * (height / 2 - 18);
+        const x = 32 + index * step;
+        const y = row.residualUmS >= 0 ? base - h : base;
+        return <rect key={row.index} x={x} y={y} width={Math.max(4, step - 4)} height={h} className={row.residualUmS >= 0 ? 'bar-pos' : 'bar-neg'} />;
+      })}
+      <text x="32" y="14">residual</text>
+    </svg>
   );
 }
 

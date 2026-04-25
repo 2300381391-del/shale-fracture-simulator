@@ -27,7 +27,8 @@ dependencies = [
   "numpy>=2.3",
   "scipy>=1.17",
   "pillow>=12.0",
-  "matplotlib>=3.10"
+  "matplotlib>=3.10",
+  "reportlab>=4.4"
 ]
 
 [project.urls]
@@ -38,6 +39,7 @@ Issues = "https://github.com/2300381391-del/shale-fracture-simulator/issues"
 shale-fracture-sim = "simulator.run_simulation:main"
 shale-fracture-calibrate = "simulator.calibrate:main"
 shale-fracture-literature = "simulator.literature:main"
+shale-fracture-engineering-report = "simulator.engineering_report:main"
 
 [tool.setuptools]
 packages = ["simulator"]

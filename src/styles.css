@@ -345,6 +345,7 @@ canvas {
 .system-panel,
 .chart-panel,
 .literature-panel,
+.engineering-panel,
 .command-box {
   padding: 16px;
 }
@@ -414,19 +415,106 @@ canvas {
 
 .chart-panel h3,
 .system-panel h3,
-.literature-panel h3 {
+.literature-panel h3,
+.engineering-panel h3 {
   font-size: 16px;
   margin-bottom: 3px;
 }
 
 .literature-panel h3,
-.literature-panel p {
+.literature-panel p,
+.engineering-panel h3,
+.engineering-panel p {
   margin: 0;
 }
 
-.literature-panel p {
+.literature-panel p,
+.engineering-panel p {
   color: var(--muted);
   font-size: 12px;
+}
+
+.panel-headline {
+  align-items: center;
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.mini-file-action {
+  background: var(--ink);
+  border-radius: 8px;
+  color: white;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 760;
+  padding: 8px 10px;
+}
+
+.mini-file-action input {
+  display: none;
+}
+
+.report-kpis {
+  display: grid;
+  gap: 8px;
+  grid-template-columns: 1fr 1fr;
+  margin-top: 12px;
+}
+
+.engineering-panel .metric {
+  min-width: 0;
+  padding: 8px;
+}
+
+.engineering-panel .metric strong {
+  font-size: 18px;
+}
+
+.chart-svg.compact {
+  height: 150px;
+}
+
+.chart-svg.residual {
+  height: 126px;
+}
+
+.muted-line {
+  opacity: 0.35;
+}
+
+.bar-pos {
+  fill: var(--water);
+}
+
+.bar-neg {
+  fill: var(--blue);
+}
+
+.report-notes {
+  color: var(--muted);
+  display: grid;
+  font-size: 12px;
+  gap: 6px;
+  margin: 10px 0;
+  padding-left: 18px;
+}
+
+.inline-command {
+  background: #152128;
+  border-radius: 8px;
+  color: #d7f3ed;
+  display: block;
+  font-family: "SFMono-Regular", Consolas, monospace;
+  font-size: 11px;
+  line-height: 1.45;
+  overflow-x: auto;
+  padding: 9px;
+  white-space: pre-wrap;
+}
+
+.upload-note {
+  margin-top: 8px !important;
 }
 
 .evidence-list {
