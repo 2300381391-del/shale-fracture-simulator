@@ -63,6 +63,50 @@
       "url": "https://link.springer.com/article/10.1007/s00348-018-2490-7",
       "role": "two-phase microfluidic displacement behavior reference",
       "notes": "Supports modeling competition between precursor/film-like wetting flow and piston-like displacement in weakly water-wet micromodels."
+    },
+    {
+      "id": "chang_2017_rough_fracture_drainage",
+      "title": "Non-Darcy interfacial dynamics of air-water two-phase flow in rough fractures under drainage conditions",
+      "year": 2017,
+      "doi": "10.1038/s41598-017-04819-x",
+      "url": "https://www.nature.com/articles/s41598-017-04819-x",
+      "role": "rough-fracture interface dynamics validation candidate",
+      "notes": "Useful for aperture heterogeneity, non-Darcy behavior, and drainage-pattern validation in rough fractures. Fluid pair differs from oil-water shale experiments, so it should not directly overwrite shale calibration parameters."
+    },
+    {
+      "id": "schembre_2021_eagle_ford_contact_angle",
+      "title": "Effect of Fluid Properties on Contact Angles in the Eagle Ford Shale Measured with Spontaneous Imbibition",
+      "year": 2021,
+      "doi": "10.1021/acsomega.1c04177",
+      "url": "https://pubs.acs.org/doi/10.1021/acsomega.1c04177",
+      "role": "shale contact-angle validation candidate",
+      "notes": "Uses spontaneous imbibition and neutron imaging to infer effective contact angles in Eagle Ford shale; useful for bounding shale wettability parameters beyond Utica shale."
+    },
+    {
+      "id": "wang_2025_confining_pressure_fracture",
+      "title": "Experimental Study on the Behavior of Gas-Water Two-Phase Fluid Flow Through Rock Fractures Under Different Confining Pressures and Shear Displacements",
+      "year": 2025,
+      "doi": "10.3390/w17030296",
+      "url": "https://www.mdpi.com/2073-4441/17/3/296",
+      "role": "pressure and shear sensitivity validation candidate",
+      "notes": "Gas-water rather than oil-water, but useful for designing future deformation and confining-pressure validation tests."
+    },
+    {
+      "id": "zhang_2024_phase_field_oil_water_fracture",
+      "title": "An improved phase-field model for oil-water two-phase flow and mixed-mode fracture propagation in hydraulic fracturing",
+      "year": 2024,
+      "doi": "10.1016/j.tafmec.2024.104677",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0167844224004270",
+      "role": "coupled flow-deformation upgrade candidate",
+      "notes": "Supports future replacement of the current linear compliance relation with a coupled flow-fracture propagation model."
+    },
+    {
+      "id": "pavuluri_2018_microchannel_imbibition",
+      "title": "Spontaneous Imbibition in a Microchannel: Analytical Solution and Assessment of Volume of Fluid Formulations",
+      "year": 2018,
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0309170817306655",
+      "role": "microchannel spontaneous-imbibition benchmark candidate",
+      "notes": "Cited by the primary shale paper as a reference for limitations of simplified imbibition assumptions; useful for benchmarking fast-model assumptions."
     }
   ],
   "calibrationPolicy": {

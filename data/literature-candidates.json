@@ -1,0 +1,189 @@
+{
+  "generatedAt": "2026-04-25T15:04:31Z",
+  "count": 12,
+  "records": [
+    {
+      "title": "Advances and challenges in shale oil development: A critical review",
+      "year": 2020,
+      "doi": "10.46690/ager.2020.04.06",
+      "url": "https://doi.org/10.46690/ager.2020.04.06",
+      "venue": "ADVANCES IN GEO-ENERGY RESEARCH",
+      "source": "openalex",
+      "score": 13.5,
+      "role": "background",
+      "matchedKeywords": [
+        "shale",
+        "fracture",
+        "rough"
+      ],
+      "parameterHints": {},
+      "abstract": "Different from the conventional oil reservoirs, the primary storage space of shale is micro/nano pore networks. Moreover, the multiscale and multi-minerals characteristics of shale also attract increasing attentions from researchers. In this work, the advances and challenges in the development of shale oil are summarized from following aspects: phase behavior, \ufb02ow mechanisms, reservoir numerical simulation and production optimization. The phase behavior of \ufb02uids con\ufb01ned in shale nanopores are discussed on the basis of theoretical calculations, experiments, and molecular simulations. The \ufb02uid transport mechanisms through shale matrix are analyzed in terms of molecular dynamics, pore scale simulations, and experimental studies. The methods employed in fracture propagation simulation and production optimization of shale oil are also introduced. Clarifying the problems of current research and the need for future studies are conducive to promoting the scienti\ufb01c and effective development of shale oil resources. Cited as : Feng, Q., Xu, S., Xing, X., Zhang, W., Wang, S. Advances and challenges in shale oil development: A critical review. Advances in Geo-Energy Research, 2020, 4(4), 406-418, doi: 10.46690/ager.2020.04.06"
+    },
+    {
+      "title": "Wettability control on multiphase flow in patterned microfluidics",
+      "year": 2016,
+      "doi": "10.1073/pnas.1603387113",
+      "url": "https://doi.org/10.1073/pnas.1603387113",
+      "venue": "Proceedings of the National Academy of Sciences",
+      "source": "openalex",
+      "score": 13.5,
+      "role": "validation_candidate",
+      "matchedKeywords": [
+        "microfluidic",
+        "contact angle",
+        "wettability"
+      ],
+      "parameterHints": {},
+      "abstract": "Multiphase flow in porous media is important in many natural and industrial processes, including geologic CO2 sequestration, enhanced oil recovery, and water infiltration into soil. Although it is well known that the wetting properties of porous media can vary drastically depending on the type of media and pore fluids, the effect of wettability on multiphase flow continues to challenge our microscopic and macroscopic descriptions. Here, we study the impact of wettability on viscously unfavorable fluid-fluid displacement in disordered media by means of high-resolution imaging in microfluidic flow cells patterned with vertical posts. By systematically varying the wettability of the flow cell over a wide range of contact angles, we find that increasing the substrate's affinity to the invading fluid results in more efficient displacement of the defending fluid up to a critical wetting transition, beyond which the trend is reversed. We identify the pore-scale mechanisms-cooperative pore filling (increasing displacement efficiency) and corner flow (decreasing displacement efficiency)-responsible for this macroscale behavior, and show that they rely on the inherent 3D nature of interfacial flows, even in quasi-2D media. Our results demonstrate the powerful control of wettability on multiphase flow in porous media, and show that the markedly different invasion protocols that emerge-from pore filling to postbridging-are determined by physical mechanisms that are missing from current p"
+    },
+    {
+      "title": "Effects of Pore-Scale Disorder on Fluid Displacement in Partially-Wettable Porous Media",
+      "year": 2016,
+      "doi": "10.1038/srep36221",
+      "url": "https://doi.org/10.1038/srep36221",
+      "venue": "Scientific Reports",
+      "source": "openalex",
+      "score": 12.5,
+      "role": "validation_candidate",
+      "matchedKeywords": [
+        "microfluidic",
+        "wettability",
+        "rough"
+      ],
+      "parameterHints": {},
+      "abstract": "We present a systematic, quantitative assessment of the impact of pore size disorder and its interplay with flow rates and wettability on immiscible displacement of a viscous fluid. Pore-scale simulations and micromodel experiments show that reducing disorder increases the displacement efficiency and compactness, minimizing the fluid-fluid interfacial area, through (i) trapping at low rates and (ii) viscous fingering at high rates. Increasing the wetting angle suppresses both trapping and fingering, hence reducing the sensitivity of the displacement to the underlying disorder. A modified capillary number Ca<sup>*</sup> that includes the impact of disorder \u03bb on viscous forces (through pore connectivity) is direct related to \u03bb, in par with previous works. Our findings bear important consequences on sweep efficiency and fluid mixing and reactions, which are key in applications such as microfluidics to carbon geosequestration, energy recovery, and soil aeration and remediation."
+    },
+    {
+      "title": "A comprehensive review of pore scale modeling methodologies for multiphase flow in porous media",
+      "year": 2018,
+      "doi": "10.26804/ager.2018.04.07",
+      "url": "https://doi.org/10.26804/ager.2018.04.07",
+      "venue": "ADVANCES IN GEO-ENERGY RESEARCH",
+      "source": "openalex",
+      "score": 8.5,
+      "role": "validation_candidate",
+      "matchedKeywords": [
+        "contact angle",
+        "wettability"
+      ],
+      "parameterHints": {},
+      "abstract": "Multiphase flow in porous media is relevant to amount of engineering processes, such as hydrocarbon extraction from reservoir rock, water contamination, CO2 geological storage and sequestration. Pore scale modeling, as an alternative approach to lab measurement, firstly serves as an effective bridge to link the pore scale properties (pore geometry and wettability) and displacement mechanisms to continuous scale multiphase flow in porous media; and secondly allows us to determine essential flow functions, such as capillary pressure and relative permeability curves, which are required for continuous scale modeling. In the literature, three methodologies, Bundle of Capillary Tube Modeling (BCTM), Direct Pore Scale Modeling (DPSM) and Pore Network Modeling (PNM), have appeared to be mostly widely adopted in the investigation of the pore-scale mechanics of fluid-fluid and fluid-solid interactions in porous media by numerical simulation. In this review article, a comprehensive review is provided to show their strengths and weaknesses and to highlight challenges that are faced in modelling of multiphase flow, key challenges include: are contact angle characterization, validation and upscale pore scale findings to core, or even field scale. Cited as : Golparvar, A., Zhou, Y., Wu, K., Ma, J., Yu, Z. A comprehensive review of pore scale modeling methodologies for multiphase flow in porous media. Advances in Geo-Energy Research, 2018, 2(4): 418-440, doi: 10.26804/ager.2018.04.07"
+    },
+    {
+      "title": "Capillary-Dominated Fluid Displacement in Porous Media",
+      "year": 2019,
+      "doi": "10.1146/annurev-fluid-010518-040342",
+      "url": "https://doi.org/10.1146/annurev-fluid-010518-040342",
+      "venue": "Annual Review of Fluid Mechanics",
+      "source": "openalex",
+      "score": 8.5,
+      "role": "validation_candidate",
+      "matchedKeywords": [
+        "contact angle",
+        "wettability"
+      ],
+      "parameterHints": {},
+      "abstract": "Liquid invasion into a porous medium is a phenomenon of great importance in both nature and technology. Despite its enormous importance, there is a surprisingly sparse understanding of the processes occurring on the scale of individual pores and of how these processes determine the global invasion pattern. In particular, the exact influence of the wettability remains unclear besides the limiting cases of very small or very large contact angles of the invading fluid. Most quantitative pore-scale experiments and theoretical considerations have been conducted in effectively two-dimensional (2D) micromodels and Hele\u2013Shaw geometries. Although these pioneering works helped to unravel some of the physical aspects of the displacement processes, the relevance of 2D models has not always been appreciated for natural porous media. With the availability of X-ray microtomography, 3D imaging has become a standard for exploring pore-scale processes in porous media. Applying advanced postprocessing routines and synchrotron microtomography, researchers can image even slow flow processes in real time and extract relevant material parameters like the contact angle from the interfaces in the pore space. These advances are expected to boost both theoretical and experimental understanding of pore-scale processes in natural porous media."
+    },
+    {
+      "title": "Wettability and Flow Rate Impacts on Immiscible Displacement: A Theoretical Model",
+      "year": 2018,
+      "doi": "10.1002/2017gl076600",
+      "url": "https://doi.org/10.1002/2017gl076600",
+      "venue": "Geophysical Research Letters",
+      "source": "openalex",
+      "score": 8.5,
+      "role": "validation_candidate",
+      "matchedKeywords": [
+        "contact angle",
+        "wettability"
+      ],
+      "parameterHints": {},
+      "abstract": "Abstract When a more viscous fluid displaces a less viscous one in porous media, viscous pressure drop stabilizes the displacement front against capillary pressure fluctuation. For this favorable viscous ratio conditions, previous studies focused on the front instability under slow flow conditions but did not address competing effects of wettability and flow rate. Here we study how this competition controls displacement patterns. We propose a theoretical model that describes the crossover from fingering to stable flow as a function of invading fluid contact angle \u03b8 and capillary number C a . The phase diagram predicted by the model shows that decreasing \u03b8 stabilizes the displacement for \u03b8 \u226545\u00b0 and the critical contact angle \u03b8 c increases with C a . The boundary between corner flow and cooperative filling for \u03b8 &lt; 45\u00b0 is also described. This work extends the classic phase diagram and has potential applications in predicting CO 2 capillary trapping and manipulating wettability to enhance gas/oil displacement efficiency."
+    },
+    {
+      "title": "From Fluid Flow to Coupled Processes in Fractured Rock: Recent Advances and New Frontiers",
+      "year": 2022,
+      "doi": "10.1029/2021rg000744",
+      "url": "https://doi.org/10.1029/2021rg000744",
+      "venue": "Reviews of Geophysics",
+      "source": "openalex",
+      "score": 6.5,
+      "role": "background",
+      "matchedKeywords": [
+        "fracture"
+      ],
+      "parameterHints": {},
+      "abstract": "Abstract Quantitative predictions of natural and induced phenomena in fractured rock is one of the great challenges in the Earth and Energy Sciences with far\u2010reaching economic and environmental impacts. Fractures occupy a very small volume of a subsurface formation but often dominate fluid flow, solute transport and mechanical deformation behavior. They play a central role in CO 2 sequestration, nuclear waste disposal, hydrogen storage, geothermal energy production, nuclear nonproliferation, and hydrocarbon extraction. These applications require predictions of fracture\u2010dependent quantities of interest such as CO 2 leakage rate, hydrocarbon production, radionuclide plume migration, and seismicity; to be useful, these predictions must account for uncertainty inherent in subsurface systems. Here, we review recent advances in fractured rock research covering field\u2010 and laboratory\u2010scale experimentation, numerical simulations, and uncertainty quantification. We discuss how these have greatly improved the fundamental understanding of fractures and one's ability to predict flow and transport in fractured systems. Dedicated field sites provide quantitative measurements of fracture flow that can be used to identify dominant coupled processes and to validate models. Laboratory\u2010scale experiments fill critical knowledge gaps by providing direct observations and measurements of fracture geometry and flow under controlled conditions that cannot be obtained in the field. Physics\u2010based simula"
+    },
+    {
+      "title": "Shale gas and non-aqueous fracturing fluids: Opportunities and challenges for supercritical CO2",
+      "year": 2015,
+      "doi": "10.1016/j.apenergy.2015.03.023",
+      "url": "https://doi.org/10.1016/j.apenergy.2015.03.023",
+      "venue": "Applied Energy",
+      "source": "openalex",
+      "score": 5.5,
+      "role": "background",
+      "matchedKeywords": [
+        "shale"
+      ],
+      "parameterHints": {},
+      "abstract": ""
+    },
+    {
+      "title": "Characterization and Analysis of Porosity and Pore Structures",
+      "year": 2015,
+      "doi": "10.2138/rmg.2015.80.04",
+      "url": "https://doi.org/10.2138/rmg.2015.80.04",
+      "venue": "Reviews in Mineralogy and Geochemistry",
+      "source": "openalex",
+      "score": 3.5,
+      "role": "background",
+      "matchedKeywords": [
+        "rough"
+      ],
+      "parameterHints": {},
+      "abstract": "Porosity plays a clearly important role in geology. It controls fluid storage in aquifers, oil and gas fields and geothermal systems, and the extent and connectivity of the pore structure control fluid flow and transport through geological formations, as well as the relationship between the properties of individual minerals and the bulk properties of the rock. In order to quantify the relationships between porosity, storage, transport and rock properties, however, the pore structure must be measured and quantitatively described. The overall importance of porosity, at least with respect to the use of rocks as building stone was recognized by TS Hunt in his \u201cChemical and Geological Essays\u201d (1875, reviewed by JD Dana 1875) who noted:\n\n> \u201cOther things being equal, it may properly be said that the value of a stone for building purposes is inversely as its porosity or absorbing power.\u201d\n\nIn a Geological Survey report prepared for the U.S. Atomic Energy Commission, Manger (1963) summarized porosity and bulk density measurements for sedimentary rocks. He tabulated more than 900 items of porosity and bulk density data for sedimentary rocks with up to 2,109 porosity determinations per item. Amongst these he summarized several early studies, including those of Schwarz (1870\u20131871), Cook (1878), Wheeler (1896), Buckley (1898), Gary (1898), Moore (1904), Fuller (1906), Sorby (1908), Hirschwald (1912), Grubenmann et al. (1915), and Kessler (1919), many of which were concerned with rocks and "
+    },
+    {
+      "title": "Review of underground hydrogen storage: Concepts and challenges",
+      "year": 2022,
+      "doi": "10.46690/ager.2023.02.05",
+      "url": "https://doi.org/10.46690/ager.2023.02.05",
+      "venue": "ADVANCES IN GEO-ENERGY RESEARCH",
+      "source": "openalex",
+      "score": 1.5,
+      "role": "background",
+      "matchedKeywords": [],
+      "parameterHints": {},
+      "abstract": "The energy transition is the pathway to transform the global economy away from its current dependence on fossil fuels towards net zero carbon emissions. This requires the rapid and large-scale deployment of renewable energy. However, most renewables, such as wind and solar, are intermittent and hence generation and demand do not necessarily match. One way to overcome this problem is to use excess renewable power to generate hydrogen by electrolysis, which is used as an energy store, and then consumed in fuel cells, or burnt in generators and boilers on demand, much as is presently done with natural gas, but with zero emissions. Using hydrogen in this way necessitates large-scale storage: the most practical manner to do this is deep underground in salt caverns, or porous rock, as currently implemented for natural gas and carbon dioxide. This paper reviews the concepts, and challenges of underground hydrogen storage. As well as summarizing the state-of-the-art, with reference to current and proposed storage projects, suggestions are made for future work and gaps in our current understanding are highlighted. The role of hydrogen in the energy transition and storage methods are described in detail. Hydrogen flow and its fate in the subsurface are reviewed, emphasizing the unique challenges compared to other types of gas storage. In addition, site selection criteria are considered in the light of current field experience. Cited as: Hematpur, H., Abdollahi, R., Rostami, S., Haghigh"
+    },
+    {
+      "title": "An overview of chemical enhanced oil recovery: recent advances and prospects",
+      "year": 2019,
+      "doi": "10.1007/s40089-019-0272-8",
+      "url": "https://doi.org/10.1007/s40089-019-0272-8",
+      "venue": "International nano letters.",
+      "source": "openalex",
+      "score": 0.5,
+      "role": "background",
+      "matchedKeywords": [],
+      "parameterHints": {},
+      "abstract": "Despite the progress made on renewable energy, oil and gas remains the world\u2019s primary energy source. Meanwhile, large amounts of oil deposits remain unrecovered after application of traditional oil recovery methods. Chemical enhanced oil recovery (EOR) has been adjudged as an efficient oil recovery technique to recover bypassed oil and residual oil trapped in the reservoir. This EOR method relies on the injection of chemicals to boost oil recovery. In this overview, an up-to-date synopsis of chemical EOR with detailed explanation of the chemicals used, and the mechanism governing their oil recovery application have been discussed. Challenges encountered in the application of the various conventional chemical EOR methods were highlighted, and solutions to overcome the challenges were proffered. Besides, the recent trend of incorporating nanotechnology and their synergistic effects on conventional chemicals stability and efficiency for EOR were also explored and analysed. Finally, laboratory results and field projects were outlined. The review of experimental studies shows that pore-scale mechanisms of conventional chemical EOR is enhanced by incorporating nanotechnology, hence, resulted in higher efficiency. Moreover, the use of ionic liquid chemicals and novel alkaline\u2013cosolvent\u2013polymer technology shows good potentials. This overview presents an extensive information about chemical EOR applications for sustainable energy production."
+    },
+    {
+      "title": "Metal-free efficient photocatalyst for stable visible water splitting via a two-electron pathway",
+      "year": 2015,
+      "doi": "10.1126/science.aaa3145",
+      "url": "https://doi.org/10.1126/science.aaa3145",
+      "venue": "Science",
+      "source": "crossref",
+      "score": 0.5,
+      "role": "background",
+      "matchedKeywords": [],
+      "parameterHints": {},
+      "abstract": " An enduring catalyst built from carbon \n           \n            Splitting water into its constituent elements, hydrogen and oxygen, generally requires the assistance of metal catalysts. Liu\n             et al. \n            now show that a metal-free hybrid material composed of carbon and nitrogen can promote this reaction all on its own, with the help of some visible light. The photocatalyst combines one material (C\n             3 \n            N\n             4 \n            ) known to split water into hydrogen and peroxide with a second material (CDot) that breaks the peroxide down before it can damage the first. The robust stability of this hybrid bodes well for practical implementation of optimized analogs in solar energy storage schemes.\n           \n           \n             Science \n            , this issue p.\n             970 \n           "
+    }
+  ]
+}

@@ -334,6 +334,7 @@ canvas {
 
 .system-panel,
 .chart-panel,
+.literature-panel,
 .command-box {
   padding: 16px;
 }
@@ -402,9 +403,44 @@ canvas {
 }
 
 .chart-panel h3,
-.system-panel h3 {
+.system-panel h3,
+.literature-panel h3 {
   font-size: 16px;
   margin-bottom: 3px;
+}
+
+.literature-panel h3,
+.literature-panel p {
+  margin: 0;
+}
+
+.literature-panel p {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.evidence-list {
+  display: grid;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.evidence-list a {
+  background: #eef3f2;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  display: grid;
+  font-size: 12px;
+  gap: 3px;
+  line-height: 1.35;
+  padding: 8px;
+  text-decoration: none;
+}
+
+.evidence-list span {
+  color: var(--teal);
+  font-weight: 760;
 }
 
 .chart-svg {

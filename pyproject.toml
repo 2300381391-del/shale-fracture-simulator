@@ -37,6 +37,7 @@ Issues = "https://github.com/2300381391-del/shale-fracture-simulator/issues"
 [project.scripts]
 shale-fracture-sim = "simulator.run_simulation:main"
 shale-fracture-calibrate = "simulator.calibrate:main"
+shale-fracture-literature = "simulator.literature:main"
 
 [tool.setuptools]
 packages = ["simulator"]

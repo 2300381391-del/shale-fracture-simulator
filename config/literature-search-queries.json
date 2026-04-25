@@ -1,0 +1,35 @@
+{
+  "version": "0.1.0",
+  "queries": [
+    "shale microfluidic oil water two-phase flow fracture wettability contact angle",
+    "deformable rough fracture two-phase flow microfluidic aperture pressure",
+    "spontaneous imbibition shale fracture contact angle oil water",
+    "lattice Boltzmann two-phase flow rough fracture aperture wettability",
+    "phase field oil water two-phase flow deformable fracture hydraulic fracturing",
+    "rough fracture drainage imbibition two-phase flow microfluidic"
+  ],
+  "scoringKeywords": {
+    "shale": 5,
+    "fracture": 5,
+    "microfluidic": 5,
+    "two-phase": 4,
+    "oil-water": 4,
+    "oil water": 4,
+    "spontaneous imbibition": 4,
+    "contact angle": 4,
+    "wettability": 4,
+    "aperture": 3,
+    "rough": 3,
+    "deformable": 3,
+    "lattice boltzmann": 3,
+    "shan-chen": 2,
+    "phase field": 2,
+    "confining pressure": 2
+  },
+  "negativeKeywords": {
+    "gas hydrate": -3,
+    "combustion": -2,
+    "medical": -2,
+    "polymer membrane": -2
+  }
+}

@@ -11,7 +11,8 @@
     "start": "vite --host 127.0.0.1 --port 5174",
     "test:python": "python -m unittest discover -s tests",
     "calibrate": "python -m simulator.calibrate --params config/default-params.json --out outputs/calibration --apply-best",
-    "simulate": "python -m simulator.run_simulation --params config/default-params.json --out outputs/demo --steps 300"
+    "simulate": "python -m simulator.run_simulation --params config/default-params.json --out outputs/demo --steps 300",
+    "learn:literature": "python -m simulator.literature --config config/literature-search-queries.json --library data/literature-calibration.json --out data/literature-candidates.json --report outputs/literature/literature-learning-report.md"
   },
   "keywords": [
     "microfluidics",

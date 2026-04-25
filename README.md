@@ -65,6 +65,12 @@ Run literature calibration:
 python -m simulator.calibrate --params config/default-params.json --out outputs/calibration --apply-best
 ```
 
+Search for new literature candidates:
+
+```bash
+python -m simulator.literature --config config/literature-search-queries.json --library data/literature-calibration.json --out data/literature-candidates.json --report outputs/literature/literature-learning-report.md
+```
+
 Run release checks:
 
 ```bash
@@ -106,6 +112,7 @@ Generated outputs are ignored by Git by default.
 ## Calibration
 
 Literature data is stored in `data/literature-calibration.json`.
+Search queries and ranking weights are stored in `config/literature-search-queries.json`.
 
 Current default fast-model calibration uses Khodadadi et al. (2020) Table 1 spontaneous imbibition velocities:
 
@@ -119,6 +126,11 @@ The calibration script writes:
 - `outputs/calibration/calibration-report.md`
 - `outputs/calibration/calibration-report.json`
 - `outputs/calibration/calibrated-params.json`
+
+The literature search script writes:
+
+- `data/literature-candidates.json`
+- `outputs/literature/literature-learning-report.md`
 
 ## Repository Layout
 

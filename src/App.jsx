@@ -9,6 +9,7 @@ import {
   setDeepValue,
   simulatePreview,
 } from './simulator.js';
+import literature from '../data/literature-calibration.json';
 
 const controls = [
   ['geometry.fractureLengthUm', '裂缝长度', 'um', 300, 1200, 10],
@@ -196,6 +197,7 @@ export default function App() {
 
         <aside className="analysis-rail">
           <SystemSchematic params={params} />
+          <LiteraturePanel literature={literature} />
           <ChartPanel title="速度 - 接触角校准" subtitle="Table 1 vs simplified preview">
             <CalibrationChart points={fitPoints} />
           </ChartPanel>
@@ -210,6 +212,28 @@ export default function App() {
         </aside>
       </section>
     </main>
+  );
+}
+
+function LiteraturePanel({ literature }) {
+  const sources = literature.sources || [];
+  const primary = sources.filter((source) => String(source.role).includes('calibration')).length;
+  const upgrade = sources.filter((source) => String(source.role).includes('upgrade')).length;
+  return (
+    <section className="literature-panel">
+      <div>
+        <h3>文献学习库</h3>
+        <p>{sources.length} sources, {primary} calibration, {upgrade} upgrade candidates</p>
+      </div>
+      <div className="evidence-list">
+        {sources.slice(0, 4).map((source) => (
+          <a key={source.id} href={source.url} target="_blank" rel="noreferrer">
+            <span>{source.year}</span>
+            {source.title}
+          </a>
+        ))}
+      </div>
+    </section>
   );
 }
 
