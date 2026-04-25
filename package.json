@@ -12,7 +12,8 @@
     "test:python": "python -m unittest discover -s tests",
     "calibrate": "python -m simulator.calibrate --params config/default-params.json --out outputs/calibration --apply-best",
     "simulate": "python -m simulator.run_simulation --params config/default-params.json --out outputs/demo --steps 300",
-    "learn:literature": "python -m simulator.literature --config config/literature-search-queries.json --library data/literature-calibration.json --out data/literature-candidates.json --report outputs/literature/literature-learning-report.md"
+    "learn:literature": "python -m simulator.literature --config config/literature-search-queries.json --library data/literature-calibration.json --out data/literature-candidates.json --report outputs/literature/literature-learning-report.md",
+    "report:engineering": "python -m simulator.engineering_report --data data/example-engineering-data.csv --params config/default-params.json --out outputs/engineering-report"
   },
   "keywords": [
     "microfluidics",
