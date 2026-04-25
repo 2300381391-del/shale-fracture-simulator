@@ -1,0 +1,75 @@
+{
+  "metadata": {
+    "name": "Utica shale deformable fracture defaults",
+    "source": "Khodadadi et al. 2020, Direct observation of two-phase flow in deformable fractures of shales",
+    "note": "Values not reported directly by the paper are explicit calibration defaults."
+  },
+  "geometry": {
+    "cellWidthMm": 10,
+    "cellHeightMm": 10,
+    "shaleThicknessUm": 500,
+    "fractureLengthUm": 600,
+    "initialApertureMinUm": 10,
+    "initialApertureMaxUm": 30,
+    "meanApertureUm": 80,
+    "apertureMinUm": 60,
+    "apertureMaxUm": 100,
+    "jrc": 12.9,
+    "roughnessAmplitudeUm": 12,
+    "gridNx": 180,
+    "gridNy": 72,
+    "seed": 42
+  },
+  "fluids": {
+    "waterViscosityCp": 1,
+    "oilViscosityCp": 1.14,
+    "oilSpecificGravity": 0.76,
+    "interfacialTensionMnM": 0.0002183,
+    "interfacialTensionNote": "Effective calibrated value for the simplified Washburn preview."
+  },
+  "wettability": {
+    "meanContactAngleDeg": 52,
+    "contactAngleStdDeg": 14,
+    "advancingContactAngleDeg": 28.2,
+    "recedingContactAngleDeg": 22.5,
+    "minContactAngleDeg": 20,
+    "maxContactAngleDeg": 90,
+    "mineralPatchFraction": 0.28,
+    "calibratedContactAngleBiasDeg": 10.2789,
+    "wallAdhesion": -0.08
+  },
+  "flowControl": {
+    "mode": "spontaneousImbibition",
+    "flowRateUlMin": 1,
+    "backPressurePsi": 0,
+    "maxBackPressurePsi": 10,
+    "frameRateFps": 2.5,
+    "sectionLengthUm": 100
+  },
+  "deformation": {
+    "enabled": true,
+    "complianceUmPerPsi": 1.8,
+    "externalPressurePsi": 0,
+    "minApertureUm": 30,
+    "maxApertureUm": 140
+  },
+  "numerics": {
+    "model": "shanChenD2Q9",
+    "steps": 300,
+    "saveEvery": 10,
+    "omega": 1.0,
+    "shanChenG": -1.2,
+    "diffusion": 0.015,
+    "pressureGradient": 0.000005
+  },
+  "paperCalibration": {
+    "spontaneousImbibition": [
+      { "distanceUm": 100, "timeS": 6.8, "velocityUmS": 14.71, "contactAngleDeg": 35.1 },
+      { "distanceUm": 100, "timeS": 7.2, "velocityUmS": 13.89, "contactAngleDeg": 42.7 },
+      { "distanceUm": 100, "timeS": 8.0, "velocityUmS": 12.5, "contactAngleDeg": 54.96 },
+      { "distanceUm": 100, "timeS": 12.8, "velocityUmS": 7.81, "contactAngleDeg": 52.6 },
+      { "distanceUm": 100, "timeS": 14.0, "velocityUmS": 7.14, "contactAngleDeg": 57.8 },
+      { "distanceUm": 100, "timeS": 28.8, "velocityUmS": 3.47, "contactAngleDeg": 69.61 }
+    ]
+  }
+}

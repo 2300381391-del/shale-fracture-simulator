@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this simulator in research, please cite the software and the calibration references listed in docs/references.md."
+title: "Shale Fracture Simulator"
+version: 0.1.0
+date-released: 2026-04-25
+authors:
+  - name: "Shale Fracture Simulator contributors"
+license: MIT
+repository-code: "https://github.com/your-org/shale-fracture-simulator"
+keywords:
+  - microfluidics
+  - shale
+  - two-phase flow
+  - lattice Boltzmann
+  - spontaneous imbibition

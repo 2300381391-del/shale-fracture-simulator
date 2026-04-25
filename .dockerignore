@@ -1,0 +1,11 @@
+node_modules
+dist
+outputs
+__pycache__
+**/__pycache__
+*.pyc
+.venv
+venv
+.git
+.github
+npm-debug.log*

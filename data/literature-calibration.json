@@ -1,0 +1,83 @@
+{
+  "version": "0.1.0",
+  "purpose": "Traceable literature parameters and validation targets for shale fracture two-phase microfluidic simulation.",
+  "sources": [
+    {
+      "id": "khodadadi_2020_utica",
+      "title": "Direct observation of two-phase flow in deformable fractures of shales: A Utica shale example",
+      "year": 2020,
+      "doi": "10.1016/j.petrol.2020.107487",
+      "url": "https://www.sciencedirect.com/science/article/abs/pii/S0920410520305581",
+      "role": "primary calibration target",
+      "parameters": {
+        "shaleThicknessUm": 500,
+        "cellSizeMmApprox": [10, 10],
+        "initialApertureUm": [10, 30],
+        "openedApertureUm": [70, 90],
+        "reportedApertureRangeUm": [60, 100],
+        "jrcAverage": 12.9,
+        "flowRateUlMin": 1,
+        "frameRateFps": 2.5,
+        "maxInternalPressurePsi": 10,
+        "oil": "Soltrol-130",
+        "oilViscosityCp": 1.14,
+        "oilSpecificGravity": 0.76,
+        "advancingContactAngleDegMean": 28.2,
+        "recedingContactAngleDegMean": 22.5,
+        "spontaneousImbibitionContactAngleRangeDeg": [20, 90]
+      },
+      "validationTargets": {
+        "spontaneousImbibitionVelocityTable": [
+          { "distanceUm": 100, "timeS": 6.8, "velocityUmS": 14.71, "contactAngleDeg": 35.1 },
+          { "distanceUm": 100, "timeS": 7.2, "velocityUmS": 13.89, "contactAngleDeg": 42.7 },
+          { "distanceUm": 100, "timeS": 8.0, "velocityUmS": 12.5, "contactAngleDeg": 54.96 },
+          { "distanceUm": 100, "timeS": 12.8, "velocityUmS": 7.81, "contactAngleDeg": 52.6 },
+          { "distanceUm": 100, "timeS": 14.0, "velocityUmS": 7.14, "contactAngleDeg": 57.8 },
+          { "distanceUm": 100, "timeS": 28.8, "velocityUmS": 3.47, "contactAngleDeg": 69.61 }
+        ]
+      }
+    },
+    {
+      "id": "shan_chen_1993",
+      "title": "Lattice Boltzmann model for simulating flows with multiple phases and components",
+      "year": 1993,
+      "doi": "10.1103/PhysRevE.47.1815",
+      "url": "https://journals.aps.org/pre/abstract/10.1103/PhysRevE.47.1815",
+      "role": "LBM pseudopotential model basis",
+      "notes": "Provides the multicomponent pseudopotential interaction idea used by the prototype Python core."
+    },
+    {
+      "id": "gong_2022_variable_capillary_lbm",
+      "title": "Lattice Boltzmann Modeling of Spontaneous Imbibition in Variable-Diameter Capillaries",
+      "year": 2022,
+      "doi": "10.3390/en15124254",
+      "url": "https://www.mdpi.com/1670178",
+      "role": "method comparison and future upgrade target",
+      "notes": "Uses D2Q9 color-gradient LBM for spontaneous imbibition in variable-diameter capillaries; useful because rough shale fractures act like variable-aperture capillaries. It also notes Shan-Chen limitations for high viscosity contrast and wettability control."
+    },
+    {
+      "id": "tanino_2018_microfluidic_displacement",
+      "title": "Oil/water displacement in microfluidic packed beds under weakly water-wetting conditions",
+      "year": 2018,
+      "doi": "10.1007/s00348-018-2490-7",
+      "url": "https://link.springer.com/article/10.1007/s00348-018-2490-7",
+      "role": "two-phase microfluidic displacement behavior reference",
+      "notes": "Supports modeling competition between precursor/film-like wetting flow and piston-like displacement in weakly water-wet micromodels."
+    }
+  ],
+  "calibrationPolicy": {
+    "doNotOverclaim": true,
+    "defaultFitTarget": "khodadadi_2020_utica.spontaneousImbibitionVelocityTable",
+    "currentFittedParameters": [
+      "fluids.interfacialTensionMnM",
+      "wettability.meanContactAngleDeg",
+      "wettability.contactAngleStdDeg"
+    ],
+    "reservedForFutureData": [
+      "deformation.complianceUmPerPsi",
+      "wettability.wallAdhesion",
+      "numerics.shanChenG",
+      "numerics.pressureGradient"
+    ]
+  }
+}

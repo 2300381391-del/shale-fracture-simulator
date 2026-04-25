@@ -1,0 +1,13 @@
+node_modules/
+dist/
+outputs/*
+!outputs/.gitkeep
+__pycache__/
+**/__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
+.env
+.DS_Store
+npm-debug.log*

@@ -1,0 +1,42 @@
+[build-system]
+requires = ["setuptools>=69", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "shale-fracture-simulator"
+version = "0.1.0"
+description = "2.5D shale deformable fracture two-phase microfluidic simulator with literature calibration."
+readme = "README.md"
+requires-python = ">=3.10"
+license = "MIT"
+authors = [
+  { name = "Shale Fracture Simulator contributors" }
+]
+keywords = ["microfluidics", "shale", "fracture", "two-phase-flow", "lattice-boltzmann"]
+classifiers = [
+  "Development Status :: 3 - Alpha",
+  "Intended Audience :: Science/Research",
+  "License :: OSI Approved :: MIT License",
+  "Programming Language :: Python :: 3",
+  "Programming Language :: Python :: 3.10",
+  "Programming Language :: Python :: 3.11",
+  "Programming Language :: Python :: 3.12",
+  "Topic :: Scientific/Engineering :: Physics"
+]
+dependencies = [
+  "numpy>=2.3",
+  "scipy>=1.17",
+  "pillow>=12.0",
+  "matplotlib>=3.10"
+]
+
+[project.urls]
+Homepage = "https://github.com/your-org/shale-fracture-simulator"
+Issues = "https://github.com/your-org/shale-fracture-simulator/issues"
+
+[project.scripts]
+shale-fracture-sim = "simulator.run_simulation:main"
+shale-fracture-calibrate = "simulator.calibrate:main"
+
+[tool.setuptools]
+packages = ["simulator"]

@@ -1,0 +1,40 @@
+{
+  "name": "shale-fracture-simulator",
+  "version": "0.1.0",
+  "description": "Interactive 2.5D shale deformable fracture two-phase microfluidic simulator.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "vite build",
+    "preview": "vite preview",
+    "start": "vite --host 127.0.0.1 --port 5174",
+    "test:python": "python -m unittest discover -s tests",
+    "calibrate": "python -m simulator.calibrate --params config/default-params.json --out outputs/calibration --apply-best",
+    "simulate": "python -m simulator.run_simulation --params config/default-params.json --out outputs/demo --steps 300"
+  },
+  "keywords": [
+    "microfluidics",
+    "shale",
+    "fracture",
+    "two-phase-flow",
+    "lattice-boltzmann",
+    "react",
+    "simulation"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/your-org/shale-fracture-simulator.git"
+  },
+  "bugs": {
+    "url": "https://github.com/your-org/shale-fracture-simulator/issues"
+  },
+  "homepage": "https://github.com/your-org/shale-fracture-simulator#readme",
+  "dependencies": {
+    "@vitejs/plugin-react": "^6.0.1",
+    "vite": "^8.0.8",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0"
+  },
+  "devDependencies": {}
+}
